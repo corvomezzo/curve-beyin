@@ -10,7 +10,7 @@ Kontroller:
   - CONTEXT.md'si olmayan klasorler, 8 KB'i asan kural dosyalari
   - kural dosyasinda eksik zorunlu basliklar
   - 14 gunden eski acik isler, islenmemis gelen kutusu
-  - kimlik.md hala bos mu (roportaj yapilmamis)
+  - kimlik.md hala bos mu (roportaj yapilmamis), doldurulmamis {{...}} yer tutucular
 
 Kullanim:
   python3 araclar/bakim.py                 rapor (Markdown)
@@ -71,14 +71,17 @@ def oku(p):
 
 def denetle(kok, bugun):
     bulgu = {k: [] for k in ("tekrar_bak", "yerinesiz_gecersiz", "kural_eksik", "kural_buyuk",
-                             "baslik_eksik", "eski_acik_is", "gelen_kutusu", "kimlik_bos")}
+                             "baslik_eksik", "eski_acik_is", "gelen_kutusu", "kimlik_bos", "yer_tutucu")}
     for d, dizinler, dosyalar in os.walk(kok):
         dizinler[:] = sorted(a for a in dizinler if a not in HARIC_AD and not a.startswith("."))
         dp = Path(d)
         rel_d = dp.relative_to(kok).as_posix()
         # Kok AGENTS.md ile yonetilir; beceri klasorleri SKILL.md ile.
-        if rel_d != "." and not rel_d.startswith("beceriler") and not rel_d.startswith("araclar") \
-                and not rel_d.startswith("gelen-kutusu/") and rel_d.count("/") < 2:
+        # Kural dosyasi beklenen yerler: kok alti klasorler ve projeler/<proje>.
+        # musteriler/<ad> musteriler/CONTEXT.md ile yonetilir.
+        ust = rel_d.split("/")[0]
+        if rel_d != "." and ust not in ("beceriler", "araclar") and (
+                rel_d.count("/") == 0 or (ust == "projeler" and rel_d.count("/") == 1)):
             if "CONTEXT.md" not in dosyalar and "CLAUDE.md" not in dosyalar:
                 bulgu["kural_eksik"].append(rel_d)
         for ad in dosyalar:
@@ -102,6 +105,8 @@ def denetle(kok, bugun):
                 t = tarih_coz(ub["tekrar-bak"])
                 if t and t <= bugun:
                     bulgu["tekrar_bak"].append(f"{rel} (tarih {ub['tekrar-bak']})")
+            if not rel.startswith("beceriler/") and re.search(r"\{\{[A-Z_]+\}\}", metin):
+                bulgu["yer_tutucu"].append(f"{rel}: " + ", ".join(sorted(set(re.findall(r"\{\{[A-Z_]+\}\}", metin)))))
             if rel == "kimlik.md" and durum == "bos":
                 bulgu["kimlik_bos"].append(rel)
 
@@ -129,6 +134,7 @@ def denetle(kok, bugun):
 
 ETIKET = {
     "kimlik_bos": "Röportaj yapılmamış (kimlik.md boş)",
+    "yer_tutucu": "Doldurulmamış yer tutucular (röportajda sorulacak)",
     "tekrar_bak": "Tekrar bakma tarihi gelen notlar",
     "yerinesiz_gecersiz": "Geçersiz ama yerine bir şey göstermeyen notlar",
     "eski_acik_is": f"{ACIK_IS_GUN} günden eski açık işler",

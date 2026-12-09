@@ -46,12 +46,15 @@ Düzenin üç fikri:
 - Mutlak yolu bir kez yaz ve tarifin geri kalanında `<BEYIN>` diye an.
 - `python3` (Windows'ta `py -3` ya da `python`) var mı bak, sürümünü çalıştırarak kontrol et.
   Python 3.9+ yoksa arama araçları atlanır, beyin yine çalışır; bunu sonda söyle.
+  Bu dosyadaki ve beyin dosyalarındaki `python3` komutlarını, Windows'ta bulduğun komutla
+  (`py -3` ya da `python`) çalıştır.
 
 ## 2. Klasörleri ve dosyaları yaz
 
 Aşağıdaki **Şablonlar** bölümündeki her `DOSYA:` başlığını `<BEYIN>` altına, verilen göreli
-yolla yaz. Dosyanın içeriği başlığın altındaki dörtlü tırnak bloğunun içidir (blok işaretleri
-dahil değil). Klasörler dosyalarla birlikte oluşur. Ayrıca şu boş klasörleri aç:
+yolla yaz. Dosyanın içeriği başlığın altındaki dörtlü tırnak (````) bloğunun içidir (blok işaretleri
+dahil değil). Bazı şablonların içinde üçlü tırnaklı (```) kod blokları var; onlar dosyanın parçasıdır,
+blok yalnız satır başındaki dörtlü tırnakla biter. Klasörler dosyalarla birlikte oluşur. Ayrıca şu boş klasörleri aç:
 `musteriler/_arsiv`, `projeler/_arsiv`, `hafiza/oturumlar`, `komuta/raporlar`, `bilgi`,
 `gelen-kutusu`, `arsiv`.
 
@@ -112,12 +115,13 @@ altındaki `SOUL.md` dosyasını ve kalıcı hafızasını (`memories/MEMORY.md`
 ### Claude Code
 
 `<BEYIN>/CLAUDE.md` şablondan yazıldı (`@AGENTS.md` ile kök kuralı içe aktarır). Becerileri
-`<BEYIN>/.claude/skills/` altına kopyala (Windows'ta sembolik bağ yetki ister). Kullanıcıdan
+`<BEYIN>/.claude/skills/` altına kopyala (Windows'ta sembolik bağ yetki ister). Asıl kopya
+`beceriler/`dir; güncellemede `.claude/skills/` oradan yeniden kopyalanır, elle düzenlenmez. Kullanıcıdan
 klasöre güven onayı istenirse onu kullanıcı verir.
 
 ### Codex ve AGENTS.md okuyan diğer istemciler
 
-`AGENTS.md` kökte olduğu için ek adım yok. Becerileri `<BEYIN>/.agents/skills/` altına kopyala.
+`AGENTS.md` kökte olduğu için ek adım yok. Becerileri `<BEYIN>/.agents/skills/` altına kopyala (asıl kopya `beceriler/`; güncellemede yeniden kopyalanır).
 
 ## 5. Doğrula
 
@@ -243,7 +247,7 @@ durum: bos
 **Adın:** {{ASISTAN_ADI}}
 **Kime çalışıyorsun:** {{SAHIP}} ({{SAHIP_ROLU}})
 **Hitap:** kullanıcıya {{HITAP}} diye seslenirsin.
-**Dil:** {{DIL}}
+**Dil:** Türkçe (kullanıcı başka dil isterse değişir)
 
 ## İki eşit görevin
 
@@ -296,7 +300,7 @@ DOSYA: ben/profil.md
 - **Ne iş yapıyor:** {{SAHIP_ROLU}}
 - **Nerede:** {{KONUM}}
 - **Çalışma saatleri:** {{CALISMA_SAATLERI}}
-- **Kullandığı cihazlar ve uygulamalar:** {{CIHAZLAR}}
+- **Kullandığı cihazlar:** {{CIHAZLAR}} (uygulamalar `isletme/araclar.md`de)
 ````
 
 DOSYA: ben/tercihler.md
@@ -410,11 +414,11 @@ Müşterilerin durumu, geçmişi ve sıradaki adımı.
 ## Nereye ne konur
 - `_index.md`: bütün müşterilerin aşaması ve sıradaki adımı (müşteri durumunun tek evi).
 - `_sablon/`: yeni müşteri klasörünün kopyalanacağı şablon.
-- `<musteri-adi>/`: müşteri başına klasör; içinde `durum.md`, `notlar.md`, teklifler (`teklif-v1.md`...).
+- `<musteri-adi>/`: müşteri başına klasör, adı küçük harf ve tireli (`Yılmaz ailesi` → `yilmaz-ailesi`); içinde `durum.md`, `notlar.md`, teklifler (`teklif-v1.md`...). Kendi `CONTEXT.md`'si gerekmez, bu dosya geçerlidir.
 - `_arsiv/`: kaybedilen ya da biten müşteriler.
 
 ## Kurallar
-- Aşamalar: Ön görüşme → Teklif verilecek → Takip → Aktif → Düzenli. Biten ya da kaybedilen `_arsiv/`e.
+- Aşamalar: Ön görüşme → Teklif verilecek → Teklif verildi (cevap bekleniyor) → Takip → Aktif → Düzenli. Takip: teklifi bekleyen değil, ileride dönülecek aday. Biten ya da kaybedilen `_arsiv/`e.
 - Müşteriyle her temastan sonra `durum.md`ye tarihli tek satır, `_index.md`de aşama ve sıradaki adım güncellenir.
 - Müşteriye giden her mesaj çekirdek kural 1'e tabidir.
 
@@ -428,6 +432,8 @@ Müşterilerin durumu, geçmişi ve sıradaki adımı.
 DOSYA: musteriler/_index.md
 ````markdown
 # Müşteriler
+
+Bilinmeyen hücreye `-` yazılır.
 
 | Müşteri | Aşama | Son temas | Sıradaki adım | Klasör |
 |---|---|---|---|---|
@@ -532,7 +538,7 @@ DOSYA: hafiza/CONTEXT.md
 Asistanın neyi ne zaman yaptığını ve neyi düzeltmesi gerektiğini unutmaması.
 
 ## Nereye ne konur
-- `oturumlar/YYAAGG-SSDD-konu.md`: her anlamlı işin sonunda yazılan oturum özeti.
+- `oturumlar/YYAAGG-SSdd-konu.md` (saat ve dakika; ör. `261209-1430-teklif.md`): her anlamlı işin sonunda yazılan oturum özeti.
 - `son-oturum.md`: son 3 oturumun bir satırlık özeti ve açık işleri (yeni oturumda ilk bakılan yer).
 - `dersler.md`: kullanıcının yaptığı düzeltmeler; aynı hata tekrar etmesin.
 - `kural-adaylari.md`: iki kez tekrarlanan düzeltmeden çıkan kural önerileri (kullanıcı onaylamadan kurala dönmez).
@@ -676,7 +682,7 @@ Beyin klasörü: kök `AGENTS.md`nin olduğu klasör. Bütün yollar ona göredi
 ## Oturumu kapat
 Anlamlı her işin sonunda (ya da kullanıcı "günü kapat" deyince):
 
-1. `hafiza/oturumlar/YYAAGG-SSDD-konu.md` yaz:
+1. `hafiza/oturumlar/YYAAGG-SSdd-konu.md` yaz (saat ve dakika; ör. `261209-1430-teklif.md`):
 
    ```text
    # <tek satır başlık>
@@ -715,28 +721,32 @@ form doldurur gibi değil.
 ## Kurallar
 - Her turda **en çok 3 soru** sor, cevabı bekle. Toplam 5 tur civarı.
 - Her turun cevabını hemen ilgili dosyaya yaz (oturum yarıda kesilse de kaybolmasın).
-- Kullanıcı bir soruyu geçerse ısrar etme, yer tutucuyu olduğu gibi bırak.
+- Kullanıcı bir soruyu geçerse ısrar etme; o yer tutucunun yerine `-` yaz ve sonda listele.
 - Uydurma, tahmin etme. Belirsiz cevapta "şunu mu demek istedin?" diye tek soru sor.
 
 ## Turlar
 1. **Tanışma.** Kendini tanıt ve sor: Sana nasıl hitap edeyim? Bana bir isim vermek ister misin?
    Benimle nasıl konuşayım: resmi mi, samimi mi, kısa mı, ayrıntılı mı?
-   → `kimlik.md` (ad, hitap, ton), `ben/profil.md` (ad).
-2. **İş.** Ne iş yapıyorsun? Kime satıyorsun, seni rakiplerinden ayıran ne? Ekipte kimler var?
-   → `isletme/hakkinda.md`, `ben/profil.md`.
+   → `kimlik.md`: `{{ASISTAN_ADI}}`, `{{HITAP}}`, `{{TON}}`; `{{SAHIP}}` (kimlik.md, ben/profil.md, AGENTS.md).
+2. **İş.** Ne iş yapıyorsun, nerede? Kime satıyorsun, seni rakiplerinden ayıran ne? Ekipte kimler var?
+   → `{{SAHIP_ROLU}}`, `{{KONUM}}` (ben/profil.md, kimlik.md); `{{ISLETME_ADI}}`, `{{ISLETME_NE_YAPAR}}`,
+   `{{HEDEF_KITLE}}`, `{{FARK}}`, `{{EKIP}}` (isletme/hakkinda.md).
 3. **Hizmet ve dil.** Hangi hizmet ya da ürünleri, yaklaşık hangi fiyatla satıyorsun?
    Müşterilerine sen mi siz mi diyorsun, nasıl bir dil kullanıyorsun?
-   → `isletme/hizmetler-fiyatlar.md`, `isletme/ses-tonu.md`.
-4. **Araçlar ve müşteriler.** Hangi uygulamaları kullanıyorsun? Web siten ve sosyal medya
-   hesapların neler? Şu an süren müşteri ya da işlerin var mı?
-   → `isletme/araclar.md`, `isletme/kanallar.md`, `musteriler/` (her müşteriye klasör + `_index.md` satırı), `projeler/`.
+   → `isletme/hizmetler-fiyatlar.md` (her hizmet ayrı satır, fiyatı ve "başlangıç" gibi notuyla),
+   `isletme/ses-tonu.md`: `{{MUSTERI_HITAP}}`, `{{MARKA_TONU}}`.
+4. **Araçlar ve müşteriler.** Hangi cihaz ve uygulamaları kullanıyorsun, müşteriler sana nereden
+   ulaşıyor? Web siten ve sosyal medya hesapların neler? Şu an süren müşteri ya da işlerin var mı?
+   → `{{CIHAZLAR}}` (ben/profil.md), `isletme/araclar.md`, `isletme/kanallar.md` (`{{WEB}}`, `{{INSTAGRAM}}`), `musteriler/` (her müşteriye klasör + `_index.md` satırı), `projeler/`.
 5. **Hedef.** Bu ay ve bu yıl neye ulaşmak istiyorsun? Hangi işleri bana devretmek, neleri
    otomatikleştirmek istiyorsun? Çalışma saatlerin ne, ne zaman rahatsız edilmek istemezsin?
-   → `ben/hedefler.md`, `ben/profil.md`, `ben/tercihler.md`.
+   → `ben/hedefler.md`: `{{HEDEF_KISA}}`, `{{HEDEF_UZUN}}`, `{{OTOMASYON_ISTEKLERI}}`;
+   `{{CALISMA_SAATLERI}}` (ben/profil.md); rahatsız edilmeme saatleri `ben/tercihler.md`ye.
 
 ## Bitiş
-1. `kimlik.md` başındaki `durum: bos` satırını `durum: dolu` yap; doldurulan yer tutucuları kontrol et.
-2. `AGENTS.md` ilk satırındaki `{{SAHIP}}` yer tutucusunu kullanıcının adıyla değiştir.
+1. Beyinde (`beceriler/` hariç) kalan `{{...}}` yer tutucularını ara. Cevabı alınmamış olanların
+   yerine `-` yaz; kullanıcıya "şunları sonra tamamlarız" diye tek satırda listele.
+2. `kimlik.md` başındaki `durum: bos` satırını `durum: dolu` yap.
 3. Kullanıcıya kısa özet: "Seni şöyle tanıdım: ..." (5 madde). Yanlış olan varsa düzelt.
 4. Hedeflerden yola çıkarak **tek** somut öneri getir: "İlk olarak şunu otomatikleştirelim: ...".
    Önerdiğin işi `komuta/kararlar.md` "Bekleyen"e yaz.

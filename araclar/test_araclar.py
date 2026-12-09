@@ -63,6 +63,11 @@ def main():
         assert b["kimlik_bos"] == ["kimlik.md"], b
         assert any("bilgi/tekrar.md" in x for x in b["tekrar_bak"]), b
         assert "projeler/261201-deneme" in b["kural_eksik"], b
+        (beyin / "musteriler/yilmaz-ailesi").mkdir()
+        b = json.loads(calistir(str(beyin / "araclar/bakim.py"), "--json"))
+        assert "musteriler/yilmaz-ailesi" not in b["kural_eksik"], "musteri klasoru yanlis alarm"
+        assert any(x.startswith("kimlik.md") for x in b["yer_tutucu"]), b["yer_tutucu"]
+        assert not any(x.startswith("beceriler/") for x in b["yer_tutucu"])
         assert not b["baslik_eksik"], b["baslik_eksik"]
         assert not b["kural_buyuk"], b["kural_buyuk"]
         print(calistir(str(beyin / "araclar/bakim.py")))
