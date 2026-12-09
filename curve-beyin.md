@@ -45,7 +45,7 @@ Düzenin üç fikri:
 - **Claude Code / Codex / benzeri** bir klasörde açıldıysa: o klasörün kendisi.
 - Mutlak yolu bir kez yaz ve tarifin geri kalanında `<BEYIN>` diye an.
 - `python3` (Windows'ta `py -3` ya da `python`) var mı bak, sürümünü çalıştırarak kontrol et.
-  Python 3.9+ yoksa arama araçları atlanır, beyin yine çalışır; bunu sonda söyle.
+  Python 3.10+ yoksa arama araçları atlanır, beyin yine çalışır; bunu sonda söyle.
   Bu dosyadaki ve beyin dosyalarındaki `python3` komutlarını, Windows'ta bulduğun komutla
   (`py -3` ya da `python`) çalıştır.
 
