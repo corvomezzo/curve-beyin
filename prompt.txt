@@ -1,0 +1,3 @@
+Ekteki curve-beyin.md dosyasını baştan sona oku ve tarif ettiği ikinci beyni benim için kur.
+Gerekli bütün indirme ve kurulum adımlarını sen yap, var olan dosyalarıma dokunma.
+Bitince neyi kurduğunu kısaca söyle ve benden yapmam gereken bir şey varsa yaz.
